@@ -83,7 +83,7 @@ jobs:
         run: echo "::notice::SONAR_TOKEN secret not set, skipping SonarCloud analysis."
       - name: SonarCloud scan
         if: ${{ env.SONAR_TOKEN != '' }}
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         env:
           SONAR_HOST_URL: https://sonarcloud.io
 
@@ -275,7 +275,7 @@ jobs:
       - name: Sticky PR comment
         if: ${{ github.event_name == 'pull_request' }}
         continue-on-error: true # forks get a read-only token
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: test-summary
           path: summary.md
